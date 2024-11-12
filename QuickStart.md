@@ -1,6 +1,6 @@
 # Controlling Return Value
 
-You can control the return value of public methods by using the 'Setup' property combined with the 'Returns' method.
+You can control the return value of public methods and properties by using the 'Setup' property combined with the 'Returns' method.
 
 
 ```csharp
@@ -13,6 +13,10 @@ mock.Setup.Add(1, 1).Returns(99);
 // the returns method also takes a function with the required arguments
 // specify that 'Add(x, y)' should return x * y
 mock.Setup.Add(5, 5).Returns((x, y) => x * y);
+
+// properties are broken down into 'get_Property' and 'set_Property' methods.
+// if there isn't a public setter, then only the 'get_Property' method will exist
+mock.Setup.get_CalculatorType().Returns(CalculatorType.Scientific);
 
 ComplexCalculator calc = (ComplexCalculator)mock;
 // alternatively ComplexCalculator calc = mock.MockedObject;
@@ -87,5 +91,8 @@ mock.Assert.Add(1, 1).WasNotCalled();
 mock.Assert.Add(1, 1).WasCalled(NumTimes.AtLeast, 3);
 
 mock.Assert.Add(1, 1).WasCalled(NumTimes.AtMost, 3);
+
+// assert property was set to specific value
+mock.Assert.set_CalculatorType(CalculatorType.Graphing).WasCalled();
 
 ```
